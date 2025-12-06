@@ -1,0 +1,49 @@
+version: '3.8'
+
+services:
+  api:
+    container_name: PROJECT_NAME_PLACEHOLDER-api
+
+    build:
+      context: .
+      target: deps
+
+    ports:
+      - "${PORT:-3000}:3000"
+
+    environment:
+      - NODE_ENV=development
+      - PORT=3000
+      - DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_NAME=PROJECT_NAME_PLACEHOLDER- DB_HOST=db
+      - DB_PORT=5432
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - DB_NAME=PROJECT_NAME_PLACEHOLDER
+
+    volumes:
+      - .:/app
+      - /app/node_modules
+
+    command: npm run dev
+    depends_on:
+      - db
+    restart: on-failure
+
+  db:
+    container_name: PROJECT_NAME_PLACEHOLDER-db
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: PROJECT_NAME_PLACEHOLDER
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
